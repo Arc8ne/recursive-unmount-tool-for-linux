@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.10)
+project(recursive-unmount-tool CXX)
+# Set the path of the folder to output the resulting executable file to.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_LIST_DIR}/bin/debug")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_LIST_DIR}/bin/release")
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+add_subdirectory(libs/tiny-process-library)
+add_executable(rumount src/main.cpp src/utils.cpp)
+target_link_libraries(rumount PRIVATE tiny-process-library)
+add_executable(run-tests tests/main.cpp src/utils.cpp)
+target_link_libraries(run-tests PRIVATE tiny-process-library)

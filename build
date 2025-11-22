@@ -1,0 +1,11 @@
+#!/usr/bin/env fish
+# Build for Debug configuration.
+cd obj/debug
+cmake -DCMAKE_BUILD_TYPE=Debug ../..
+cd ../..
+cmake --build obj/debug
+# Build for Release configuration.
+cd obj/release
+cmake -DCMAKE_BUILD_TYPE=Release ../..
+cd ../..
+cmake --build obj/release

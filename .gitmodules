@@ -1,0 +1,3 @@
+[submodule "libs/tiny-process-library"]
+	path = libs/tiny-process-library
+	url = git@gitlab.com:eidheim/tiny-process-library.git
